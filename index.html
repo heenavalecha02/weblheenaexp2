@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Traffic Light</title>
+<style>
+body {
+display: flex;
+flex-direction: column;
+align-items: center;
+margin-top: 50px;
+font-family: Arial;
+}
+.traffic-light {
+background: #333;
+padding: 15px;
+border-radius: 15px;
+width: 100px;
+}
+.light {
+width: 60px;
+height: 60px;
+border-radius: 50%;
+margin: 10px auto;
+
+background: #555; /* off */
+}
+.on.red { background: red; }
+.on.yellow { background: yellow; }
+.on.green { background: green; }
+button {
+margin-top: 20px;
+padding: 10px 20px;
+font-size: 16px;
+}
+</style>
+</head>
+<body>
+<div class="traffic-light">
+<div id="red" class="light on red"></div>
+<div id="yellow" class="light yellow"></div>
+<div id="green" class="light green"></div>
+</div>
+<button onclick="changeLight()">Change Light</button>
+<script>
+let currentLight = "red";
+function changeLight() {
+// turn all off
+document.getElementById("red").classList.remove("on");
+document.getElementById("yellow").classList.remove("on");
+document.getElementById("green").classList.remove("on");
+// decide next light
+if (currentLight === "red") {
+currentLight = "green";
+} else if (currentLight === "green") {
+currentLight = "yellow";
+} else {
+
+currentLight = "red";
+}
+// turn on current light
+document.getElementById(currentLight).classList.add("on");
+}
+</script>
+</body>
+</html>
